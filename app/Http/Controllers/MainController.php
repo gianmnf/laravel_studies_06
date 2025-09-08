@@ -7,7 +7,8 @@ use Illuminate\Http\Request;
 
 class MainController extends Controller
 {
-    public function index() {
+    public function index()
+    {
         // get all the products data
         // $results = Product::all();
 
@@ -27,8 +28,33 @@ class MainController extends Controller
         // $this->showData($results);
 
         // find by id
-        $results = Product::find(10)->toArray();
-        $this->showData($results);
+        // $results = Product::find(10)->toArray();
+
+        // using where clause
+        // $results = Product::where('price', '>=', 70)->get()->toArray();
+
+        // First result only
+        // $results = Product::where('price', '>=', 70)->first()->toArray();
+
+        // find only the first element if it exists, if not return an empty array
+        // $results = Product::where('price', '>=', 90)
+        //     ->firstOr(function(){
+        //         return [];
+        //     });
+
+        $product = Product::find(10);
+        echo $product->price;
+        echo '<br>';
+
+        $product->price = 200; // set a price (not on db)
+        echo $product->price;
+        echo '<br>';
+
+        $product->refresh(); // reset original object
+        echo $product->price;
+        echo '<br>';
+
+        // $this->showData($results);
     }
 
     private function showData($data)
@@ -40,8 +66,7 @@ class MainController extends Controller
     private function ArrayOfObjects($data)
     {
         $tmp = [];
-        foreach($data as $key => $value)
-        {
+        foreach ($data as $key => $value) {
             $tmp[] = (object) $value;
         }
 
