@@ -133,10 +133,28 @@ class MainController extends Controller
         ]); */
 
         // UPDATE OR CREATE
-        Product::updateOrCreate(
-            ['product_name' => 'Syrup'],
-            ['price' => 25]
-        );
+        // Product::updateOrCreate(
+        //     ['product_name' => 'Syrup'],
+        //     ['price' => 25]
+        // );
+
+        // HARD DELETE
+        /* $product = Product::find(10);
+        $product->delete();
+        Product::destroy(1, 3, 5);
+        Product::destroy([2, 4, 6]);  
+        Product::where('price', '>=', 70)->delete();
+        */
+        
+        // SOFT DELETE
+        /* $product = Product::find(15);
+        $product->delete(); */
+        // Recover product with soft delete
+        /* $product = Product::withTrashed()->find(15);
+        $product->restore(); */
+        
+        // DELETE ALL - DANGEROUS!
+        // Product::truncate();
     }
 
     private function showData($data)
