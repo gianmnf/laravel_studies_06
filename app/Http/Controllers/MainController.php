@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Product;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 
 class MainController extends Controller
@@ -77,7 +78,7 @@ class MainController extends Controller
         /* $product = Product::findOrFail(120);
         echo $product->product_name . ' have a price of ' . $product->price . '<br>'; */
 
-        $total_products = Product::count();
+        /* $total_products = Product::count();
         $product_max_price = Product::max('price');
         $product_min_price = Product::min('price');
         $product_avg_price = Product::avg('price');
@@ -91,7 +92,33 @@ class MainController extends Controller
             'product_sum_price' => $product_sum_price,
         ];
 
-        $this->showData($results);
+        $this->showData($results); */
+
+        // $new_product = new Product();
+        // $new_product->product_name = 'New Product';
+        // $new_product->price = 50;
+        // $new_product->save();
+
+        Product::insert([
+            [
+                'product_name' => 'Product 4',
+                'price' => 40,
+                'created_at' => Carbon::now(),
+                'updated_at' => Carbon::now(),
+            ],
+            [
+                'product_name' => 'Product 5',
+                'price' => 50,
+                'created_at' => Carbon::now(),
+                'updated_at' => Carbon::now(),
+            ],
+            [
+                'product_name' => 'Product 6',
+                'price' => 60,
+                'created_at' => Carbon::now(),
+                'updated_at' => Carbon::now(),
+            ],
+        ]);
     }
 
     private function showData($data)
