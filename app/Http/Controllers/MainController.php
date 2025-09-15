@@ -94,12 +94,14 @@ class MainController extends Controller
 
         $this->showData($results); */
 
+        // INSERT
+
         // $new_product = new Product();
         // $new_product->product_name = 'New Product';
         // $new_product->price = 50;
         // $new_product->save();
 
-        Product::insert([
+        /* Product::insert([
             [
                 'product_name' => 'Product 4',
                 'price' => 40,
@@ -118,7 +120,23 @@ class MainController extends Controller
                 'created_at' => Carbon::now(),
                 'updated_at' => Carbon::now(),
             ],
-        ]);
+        ]); */
+
+        // UPDATE
+        /* $product = Product::find(10);
+        $product->product_name = 'UPDATED PRODUCT';
+        $product->price = 10;
+        $product->save(); */
+
+        /* Product::where('price', '<=', 10)->update([
+            'price' => 150,
+        ]); */
+
+        // UPDATE OR CREATE
+        Product::updateOrCreate(
+            ['product_name' => 'Syrup'],
+            ['price' => 25]
+        );
     }
 
     private function showData($data)
