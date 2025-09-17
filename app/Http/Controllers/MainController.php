@@ -32,7 +32,36 @@ class MainController extends Controller
         $clients = Client::with('phone')->get();
         foreach ($clients as $client) {
             echo '<br>';
-        echo 'Client name: ' . $client->client_name . ' - Phone: ' . $client->phone->phone_number;
+            echo 'Client name: ' . $client->client_name . ' - Phone: ' . $client->phone->phone_number;
+        }
+    }
+
+    public function OneToMany()
+    {
+        // find the client's id and his name and all of his phones
+        /* $client1 = Client::find(10);
+        $phones = $client1->phones;
+        echo 'Client: ' . $client1->client_name . "<br>";
+        echo 'Phones: <br>';
+        foreach ($phones as $phone) {
+            echo $phone->phone_number . '<br>';
+        }  */
+
+        /* $client2 = Client::with('phones')->find(10);
+        echo 'Client: ' . $client2->client_name . "<br>";
+        echo 'Phones: <br>';
+        foreach ($client2->phones as $phone) {
+            echo $phone->phone_number . '<br>';
+        }  */
+
+        $clients = Client::with('phones')->get();
+        foreach ($clients as $client) {
+            echo '<br>';
+            echo 'Client: ' . $client->client_name . "<br>";
+            echo 'Phones: <br>';
+            foreach ($client->phones as $phone) {
+                echo $phone->phone_number . '<br>';
+            }
         }
     }
 
