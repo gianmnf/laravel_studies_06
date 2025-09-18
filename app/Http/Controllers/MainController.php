@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Client;
 use App\Models\Phone;
+use App\Models\Product;
 
 class MainController extends Controller
 {
@@ -77,6 +78,29 @@ class MainController extends Controller
         echo '<br>';
         echo 'Phone: ' . $phone2->phone_number . '<br>';
         echo 'Client: ' . $phone2->client->client_name;
+    }
+
+    public function ManyToMany()
+    {
+        // search a client and all of his orders
+        /* $client1 = Client::find(1);
+        $products = $client1->products;
+        echo 'Client: ' . $client1->client_name . '<br>';
+        echo 'Products: <br>';
+        foreach($products as $product)
+        {
+            echo $product->product_name . '<br>';
+        } */
+
+        // search a product and all of his buyers
+        $product1 = Product::find(1);
+        $clients = $product1->clients;
+        echo 'Product: ' . $product1->product_name . '<br>';
+        echo 'Clients: <br>';
+        foreach($clients as $client)
+        {
+            echo $client->client_name . '<br>';
+        }
     }
 
     private function showData($data)
