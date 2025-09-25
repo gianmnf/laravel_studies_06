@@ -103,6 +103,40 @@ class MainController extends Controller
         }
     }
 
+    public function RunningQueries()
+    {
+        // Search a client and his phones, but we only want phones starting with 8
+        /* $client1 = Client::find(1);
+        $phones = $client1->phones()->where('phone_number', 'like', '8%')->get();
+        echo 'Client: ' . $client1->client_name . '<br>';
+        echo 'Phones: <br>';
+        foreach($phones as $phone) {
+            echo $phone->phone_number . '<br>';
+        } */
+       
+        // Search for all the products a client has buyed, but we only want that cost more than 50
+        /* $client2 = Client::find(1);
+        $products = $client2->products()->where('price', '>', 50)->get();
+        echo 'Client: ' . $client2->client_name . '<br>';
+        echo 'Products: <br>';
+        foreach($products as $product) {
+            echo $product->product_name . ' - ' . $product->price . '<br>';
+        } */
+
+        // using order by to sort and distinct() to avoid duplicates
+        $client2 = Client::find(1);
+        $products = $client2->products()
+                            ->where('price', '>', 50)
+                            ->distinct()
+                            ->orderBy('product_name')
+                            ->get();
+        echo 'Client: ' . $client2->client_name . '<br>';
+        echo 'Products: <br>';
+        foreach($products as $product) {
+            echo $product->product_name . ' - ' . $product->price . '<br>';
+        }
+    }
+
     private function showData($data)
     {
         echo '<pre>';
