@@ -137,6 +137,29 @@ class MainController extends Controller
         }
     }
 
+    public function SameResults()
+    {
+        // Same results as the previous function, but without any relations
+        /* $client1 = Client::find(1);
+        $phones = Phone::where('client_id', $client1->id)->get();
+        echo 'Client: ' . $client1->client_name . '<br>';
+        echo 'Phones: <br>';
+        foreach($phones as $phone) {
+            echo $phone->phone_number . '<br>';
+        } */
+
+        // Search for all the products a client has buyed
+        $client2 = Client::find(1);
+        $products = Product::join('orders', 'products.id', '=', 'orders.product_id')
+                            ->where('orders.client_id', $client2->id)
+                            ->get();
+        echo 'Client: ' . $client2->client_name . '<br>';
+        echo 'Products: <br>';
+        foreach($products as $product) {
+            echo $product->product_name . ' - ' . $product->price . '<br>';
+        }
+    }
+
     private function showData($data)
     {
         echo '<pre>';
