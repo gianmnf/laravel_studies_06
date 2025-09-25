@@ -160,6 +160,45 @@ class MainController extends Controller
         }
     }
 
+    public function Collections()
+    {
+        /* $clients = Client::take(5)->get();
+        foreach($clients as $client)
+        {
+            echo $client->client_name.'<br>';
+        } */
+
+        // APPEND
+        echo 'APPEND <br>';
+        $clients = Client::take(5)->get();
+        $clients->each->append(['client_name_uppercase', 'email_domain']);
+        foreach($clients as $client)
+        {
+            $client->client_name_uppercase = strtoupper($client->client_name);
+            $client->email_domain = explode('@', $client->email)[1];
+        }
+
+        foreach($clients as $client)
+        {
+            echo $client->client_name . ' - ' . $client->client_name_uppercase . ' - ' . $client->email_domain . '<br>';
+        }
+
+        // CONTAINS
+        echo '<br>';
+        echo 'CONTAINS <br>';
+        $clients = Client::take(5)->get();
+        $results = $clients->contains('client_name', 'Mirela Alice Lopes');
+        var_dump($results);
+
+        // DIFF
+        echo '<br><br>';
+        echo 'DIFF';
+        $clients1 = Client::take(5)->get();
+        $clients2 = Client::take(3)->get();
+        $results = $clients1->diff($clients2)->toArray();
+        $this->showData($results);
+    }
+
     private function showData($data)
     {
         echo '<pre>';
