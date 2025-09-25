@@ -197,6 +197,21 @@ class MainController extends Controller
         $clients2 = Client::take(3)->get();
         $results = $clients1->diff($clients2)->toArray();
         $this->showData($results);
+
+        // INTERSECT
+        echo '<br><br>';
+        echo 'INTERSECT';
+        $clients1 = Client::take(5)->get();
+        $clients2 = Client::where('id', '>', 3)->take(5)->get();
+        $results = $clients1->intersect($clients2)->toArray();
+        $this->showData($results);
+
+        // MAKEHIDDEN
+        echo '<br><br>';
+        echo 'MAKEHIDDEN';
+        $clients = Client::take(15)->get();
+        $clients->makeHidden(['id', 'created_at', 'updated_at', 'deleted_at']);
+        $this->showData($clients->toArray());
     }
 
     private function showData($data)
